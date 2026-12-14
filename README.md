@@ -3,13 +3,9 @@ title: GAIA Final Assignment Agent
 emoji: 🕵️
 colorFrom: indigo
 colorTo: blue
-sdk: gradio
-sdk_version: 6.33.0
-python_version: "3.12"
-app_file: app.py
+sdk: static
+app_file: index.html
 pinned: false
-hf_oauth: true
-hf_oauth_expiration_minutes: 480
 ---
 
 # GAIA agent — Hugging Face Agents Course, Unit 4
@@ -36,7 +32,10 @@ An agent for the [Unit 4 final assignment](https://huggingface.co/learn/agents-c
   | `analyze_image`, `analyze_audio`, `analyze_youtube_video` | Gemini multimodal (vision, audio, YouTube URLs) |
   | `youtube_transcript` | captions with timestamps |
 - **Answer formatting:** GAIA-style instructions plus `normalize_answer()` in [`agent.py`](agent.py)
-  (strips `FINAL ANSWER:`, quotes, trailing periods, thousands separators; normalizes list separators).
+  (strips `FINAL ANSWER:`, quotes, trailing periods, thousands separators; normalizes list separators;
+  unwraps `final_answer("...")`). A `final_answer` check rejects explanation-like answers so the agent retries,
+  and if the agent still ends with an explanation (e.g. after `max_steps`), one extra model call extracts the bare answer.
+  Code fenced with ```` ``` ```` instead of `<code>` tags is converted so smolagents can parse it.
 - **Attachments:** downloaded from the course API; if it has no file for a task, from the gated
   [`gaia-benchmark/GAIA`](https://huggingface.co/datasets/gaia-benchmark/GAIA) dataset (needs `HF_TOKEN`).
 
@@ -70,5 +69,12 @@ evaluation, never by the agent.
 
 ## Space setup
 
-Secrets: `GEMINI_API_KEY`, `HF_TOKEN` (read access, GAIA terms accepted). Optional variables:
+Hosting Gradio Spaces on free CPU now requires a PRO subscription, so the
+[Space](https://huggingface.co/spaces/Movetoon/Final_Assignment_Agent) is a free **static** Space that only
+publishes the code (`index.html` is its landing page). The agent is run locally and the answers are submitted with
+`python run_local.py --submit`, using the Space code link as `agent_code`.
+
+To run the Gradio app in a Space instead (PRO), change the frontmatter above to `sdk: gradio`,
+`sdk_version: 6.33.0`, `python_version: "3.12"`, `app_file: app.py`, `hf_oauth: true`, and add the secrets
+`GEMINI_API_KEY` and `HF_TOKEN` (read access, GAIA terms accepted). Optional variables:
 `GEMINI_MODELS` (comma-separated model pool), `GAIA_WORKERS` (parallel questions, default 2).

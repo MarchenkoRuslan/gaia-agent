@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GAIA Final Assignment Agent</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; line-height: 1.55; color: #1f2937; }
+    code { background: #f3f4f6; padding: 1px 4px; border-radius: 4px; }
+    a { color: #4338ca; }
+  </style>
+</head>
+<body>
+  <h1>🕵️ GAIA Final Assignment Agent</h1>
+  <p>
+    Agent for the <a href="https://huggingface.co/learn/agents-course/unit4/introduction">Hugging Face Agents Course, Unit 4</a>:
+    20 level-1 questions from the <a href="https://huggingface.co/papers/2311.12983">GAIA benchmark</a>, scored by exact match.
+  </p>
+  <ul>
+    <li><b>Agent:</b> smolagents <code>CodeAgent</code> on Google Gemini (free tier) with a model pool that rotates on quota/overload.</li>
+    <li><b>Tools:</b> web search, web/PDF reader, Wikipedia (including historical revisions), file readers, Python execution,
+      Gemini vision / audio / YouTube understanding.</li>
+    <li><b>Answers:</b> GAIA formatting rules, answer normalization and a final check that rejects explanations.</li>
+  </ul>
+  <p>
+    This is a static Space: it publishes the code, the agent is run locally (<code>python run_local.py</code>).
+    See the <a href="https://huggingface.co/spaces/Movetoon/Final_Assignment_Agent/tree/main">code</a> and
+    <a href="https://huggingface.co/spaces/Movetoon/Final_Assignment_Agent/blob/main/README.md">README</a>.
+  </p>
+</body>
+</html>
